@@ -1,0 +1,10 @@
+[package]
+name = "lint_gate_pass"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
