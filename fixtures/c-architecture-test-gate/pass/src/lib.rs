@@ -57,7 +57,10 @@ mod tests {
 
     #[test]
     fn parses_valid_line() {
-        assert_eq!(parse_setting(" port = 8080 "), Ok(("port".to_string(), 8080)));
+        assert_eq!(
+            parse_setting(" port = 8080 "),
+            Ok(("port".to_string(), 8080))
+        );
     }
 
     #[test]

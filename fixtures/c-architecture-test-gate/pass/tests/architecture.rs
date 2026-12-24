@@ -60,7 +60,10 @@ fn production_code_has_no_panicking_shortcuts() {
     let mut files = Vec::new();
     rust_sources(&src, &mut files);
     files.sort();
-    assert!(!files.is_empty(), "architecture gate found no sources in src/");
+    assert!(
+        !files.is_empty(),
+        "architecture gate found no sources in src/"
+    );
 
     let mut violations = Vec::new();
     for file in &files {

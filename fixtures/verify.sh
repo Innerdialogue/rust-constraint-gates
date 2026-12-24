@@ -173,7 +173,9 @@ run_gate b-type-gate/pass "B pass: RUSTDOCFLAGS=-D warnings cargo doc --no-deps"
   env RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
 run_gate b-type-gate/fail "B fail: cargo test --no-run" fail \
   'error[E0423]: cannot initialize a tuple struct which contains private fields' \
-  'error[E0451]: field `id` of struct `Order` is private' \
+  'error[E0451]:' \
+  'of struct `Order`' \
+  'private field' \
   'the trait `type_gate_fail::sealed::Sealed` is not implemented for `AlwaysShips`' \
   -- cargo test --no-run
 
