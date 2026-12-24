@@ -171,13 +171,17 @@ echo "== B: type-system gate"
 run_gate b-type-gate/pass "B pass: cargo test" pass -- cargo test
 run_gate b-type-gate/pass "B pass: RUSTDOCFLAGS=-D warnings cargo doc --no-deps" pass -- \
   env RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
-run_gate b-type-gate/fail "B fail: cargo test --no-run" fail \
+run_gate b-type-gate/fail "B fail: cargo test --no-run --test bypass_newtype" fail \
   'error[E0423]: cannot initialize a tuple struct which contains private fields' \
+  -- cargo test --no-run --test bypass_newtype
+run_gate b-type-gate/fail "B fail: cargo test --no-run --test bypass_typestate" fail \
   'error[E0451]:' \
   'of struct `Order`' \
   'private field' \
+  -- cargo test --no-run --test bypass_typestate
+run_gate b-type-gate/fail "B fail: cargo test --no-run --test bypass_sealed" fail \
   'the trait `type_gate_fail::sealed::Sealed` is not implemented for `AlwaysShips`' \
-  -- cargo test --no-run
+  -- cargo test --no-run --test bypass_sealed
 
 echo "== C: executable architecture/contract test gate"
 run_gate c-architecture-test-gate/pass "C pass: cargo test" pass -- cargo test
