@@ -1,5 +1,7 @@
 # rust-constraint-gates
 
+[![CI](https://github.com/Innerdialogue/rust-constraint-gates/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-constraint-gates/actions/workflows/ci.yml)
+
 A portable AI agent skill (`SKILL.md`) for turning prose rules, team conventions, and recurring Rust review findings into **machine-enforced gates**. It inventories the rules and the checks a crate or workspace already has, then picks the strongest enforcement that can express each rule: type-system invariants (validated newtypes, typestates, sealed traits, private fields, `#[must_use]`, `#[non_exhaustive]`), compiler and Clippy lints in `[lints]` tables, crate and feature boundaries, and executable architecture tests in `tests/`. It ratchets new gates onto existing code without breaking the build, proves each gate fails on a deliberate violation and passes on clean code, and reports every gate as `Passed`, `Failed`, or `Not run`.
 
 ## When to use this skill
